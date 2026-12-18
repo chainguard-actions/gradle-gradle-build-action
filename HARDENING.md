@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,11 +16,11 @@ Action **gradle--gradle-build-action/v3.4.1** was hardened automatically. 1 find
 
 ### unpinned-uses (severity: high)
 
-The composite action step uses `gradle/actions/setup-gradle@v3.4.1`, which is pinned to a mutable version tag rather than an immutable 40-character commit SHA. If the tag is moved (intentionally or via a supply-chain attack), the action will silently execute different code. It should be pinned to a full SHA, e.g. `gradle/actions/setup-gradle@<40-char-sha> # v3.4.1`.
+action.yml composite step references an action by a mutable version tag rather than a 40-character commit SHA: `uses: gradle/actions/setup-gradle@v3.4.1`.
 
 Locations:
 
-- `action.yml:248`
+- `action.yml:223`
 
 ## Iteration Notes
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned `gradle/actions/setup-gradle@v3.4.1` to the full commit SHA `gradle/actions/setup-gradle@31ae3562f68c96d481c31bc1a8a55cc1be162f83 # v3.4.1` in hardened/action/action.yml at line 248.
+In action.yml line 223, I pinned gradle/actions/setup-gradle@v3.4.1 to its full commit SHA, 31ae3562f68c96d481c31bc1a8a55cc1be162f83, and kept a '# v3.4.1' comment so the version stays readable. lookup_action_sha supplied the SHA. I haven't run a new analysis pass to confirm the finding is cleared. The README.md examples also have tag references, but I left them alone because they are documentation and not part of the finding.
 
