@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,11 +16,11 @@ Action **gradle--gradle-build-action/v3.4.2** was hardened automatically. 1 find
 
 ### unpinned-uses (severity: high)
 
-The composite action delegates to `gradle/actions/setup-gradle@v3.4.2`, which is pinned to a mutable version tag rather than an immutable 40-character commit SHA. If the tag is moved (e.g. by a compromised upstream maintainer or a supply-chain attack), the action will silently execute different code. It should be pinned to a full SHA, e.g. `gradle/actions/setup-gradle@<40-char-sha> # v3.4.2`.
+action.yml composite step references an action by a mutable tag instead of a full 40-character commit SHA: `uses: gradle/actions/setup-gradle@v3.4.2`. Pin it to a commit SHA, with the tag kept as a comment.
 
 Locations:
 
-- `action.yml:244`
+- `action.yml:223`
 
 ## Iteration Notes
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned `gradle/actions/setup-gradle@v3.4.2` to the full commit SHA `dbbdc275be76ac10734476cc723d82dfe7ec6eda` in hardened/action/action.yml line 244. The original tag is preserved as an inline comment for readability.
+Pinned gradle/actions/setup-gradle@v3.4.2 to dbbdc275be76ac10734476cc723d82dfe7ec6eda (# v3.4.2) in action.yml line 223.
 
